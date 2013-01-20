@@ -86,7 +86,7 @@
 		<section class="skills">
 			<header><h1>Skills</h1></header>
 			<dl>
-				<dt>Front-End Development</dt>
+				<dt>Front-end Development</dt>
 				<dd title="Hyper Text Markup Language">HTML5</dd>
 				<dd title="Cascading Style Sheets">CSS3</dd>
 				<dd title="Scripting language">JavaScript</dd>
@@ -96,7 +96,7 @@
 				<dd title="Ensuring website/app has usable experience on all platforms">Cross-browser Compatibility</dd>
 				<dd title="Coding markup in an accessible, usable and semantic way, using best practices and avoiding proprietary rules">Web Standards</dd>
 
-				<dt>Back-End / Integration</dt>
+				<dt>Back-end / Integration</dt>
 				<dd title="PHP: Hypertext Preprocessor">PHP</dd>
 				<dd title="Rapid application development platform">ColdFusion</dd>
 				<dd title="Structured Query Language">SQL</dd>
