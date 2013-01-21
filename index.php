@@ -109,6 +109,7 @@
             	<dd title="Database server">MySQL</dd>
             	<dd title="Database server">MS SQL</dd>
             	<dd title="Slicing PSDs into HTML/CSS">Adobe Photoshop</dd>
+            	<dd title="Distributed Version Control System">Git</dd>
 			</dl>
 		</section>
 	</article>
