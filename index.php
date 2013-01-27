@@ -118,6 +118,8 @@
 <script type="text/javascript">
 	var _gaq = _gaq || [];
 	_gaq.push(['_setAccount', 'UA-29089933-1']);
+	_gaq.push(['_setDomainName', 'stephenhale.com']);
+	_gaq.push(['_setAllowLinker', true]);
 	_gaq.push(['_trackPageview']);
 
 	(function() {
