@@ -1,0 +1,32 @@
+version: '2'
+
+services:
+  php:
+    build:
+      context: .docker/php
+    volumes:
+      - .:/var/www/html
+
+  composer:
+    image: composer:1.5
+    command: install
+    volumes:
+      - .:/app
+
+  nginx:
+    image: nginx:1.13
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes_from:
+      - php
+    volumes:
+      - .docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+
+  node:
+    image: node:7
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      NODE_ENV: dev

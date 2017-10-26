@@ -1,0 +1,6 @@
+FROM php:7.1-fpm
+MAINTAINER Stephen Hale <stephen@stephenhale.com>
+
+RUN docker-php-ext-install pdo pdo_mysql mbstring
+
+COPY . /var/www
