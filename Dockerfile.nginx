@@ -1,0 +1,6 @@
+FROM nginx:1.28-alpine
+
+# nginx serves the static assets (themes, modules) straight from the same
+# source tree the php image runs; PHP requests go to php-fpm.
+COPY src /var/www/html
+COPY .docker/nginx/conf.d/nginx.conf /etc/nginx/conf.d/default.conf

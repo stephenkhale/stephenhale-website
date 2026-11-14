@@ -1,0 +1,58 @@
+# stephenhale.com, deployed by Komodo (stack `stephenhale-website` on server
+# skh-prod-web-1). Komodo writes the stack environment to ./.env; it holds the
+# Winter CMS settings (APP_*, DB_*, ...) and MYSQL_ROOT_PASSWORD / MYSQL_PASSWORD.
+#
+# The Komodo stack sets project_name `stephenhale-website-legacy` so the
+# container names (Pangolin targets) and the db_data volume stay the same as
+# before the move to Komodo.
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stephenhale-website-php:local
+    restart: unless-stopped
+    volumes:
+      # Winter reads its settings from /var/www/html/.env
+      - ./.env:/var/www/html/.env:ro
+      - storage_app:/var/www/html/storage/app
+    depends_on:
+      - mysql
+    networks:
+      - pangolin
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    image: stephenhale-website-nginx:local
+    restart: unless-stopped
+    volumes:
+      # uploads and media, shared with php
+      - storage_app:/var/www/html/storage/app:ro
+    depends_on:
+      - php
+    networks:
+      - pangolin
+
+  mysql:
+    image: mysql:9.6
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: app
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - pangolin
+
+volumes:
+  db_data:
+  storage_app:
+
+networks:
+  pangolin:
+    external: true
