@@ -578,12 +578,27 @@
             gap: 1.5rem;
         }
 
+        /* let the text column shrink to the screen instead of being clipped */
+        .hero > div {
+            min-width: 0;
+        }
+
+        .hero-name {
+            font-size: clamp(36px, 13vw, 60px);
+        }
+
+        .hero-role {
+            overflow-wrap: anywhere;
+        }
+
         .hero-links {
-            flex-direction: row;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
         }
 
         .hero-link {
-            flex: 1;
+            padding: 7px 10px;
         }
 
         .summary-strip {
