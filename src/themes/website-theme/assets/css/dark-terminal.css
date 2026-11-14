@@ -584,7 +584,7 @@
         }
 
         .hero-name {
-            font-size: clamp(36px, 13vw, 60px);
+            font-size: clamp(32px, 10.5vw, 60px);
         }
 
         .hero-role {
