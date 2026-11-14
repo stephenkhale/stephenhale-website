@@ -1,6 +1,8 @@
 # stephenhale.com, deployed by Komodo (stack `stephenhale-website` on server
 # skh-prod-web-1). Komodo writes the stack environment to ./.env; it holds the
 # Winter CMS settings (APP_*, DB_*, ...) and MYSQL_ROOT_PASSWORD / MYSQL_PASSWORD.
+# Komodo writes it root-only (0600); the stack's pre-deploy command
+# `chgrp 82 .env && chmod 640 .env` lets www-data (uid/gid 82) in php read it.
 #
 # The Komodo stack sets project_name `stephenhale-website-legacy` so the
 # container names (Pangolin targets) and the db_data volume stay the same as
@@ -18,7 +20,8 @@ services:
       - ./.env:/var/www/html/.env:ro
       - storage_app:/var/www/html/storage/app
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - pangolin
 
@@ -44,6 +47,13 @@ services:
       MYSQL_DATABASE: app
       MYSQL_USER: app_user
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    healthcheck:
+      # php runs migrations on start, so it waits for this
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
     volumes:
       - db_data:/var/lib/mysql
     networks:
