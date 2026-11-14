@@ -1,0 +1,205 @@
+body {
+    margin: 0;
+    /*font-family:"Avenir","Lato",sans-serif;*/
+    font-family: "Open Sans", sans-serif;
+    color:#737373
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: 1.25em;
+  color: #272727;
+  font-weight: normal;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.4rem;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+}
+
+.content-container {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+}
+
+
+.navbar .container .navbar-brand,
+.navbar .container-fluid .navbar-brand {
+    font-family: "Mr Dafoe", 'Open Sans', sans-serif;
+    /*font-weight: bold;*/
+    /*text-transform: uppercase;*/
+/*    float: none;
+    padding: 0;
+    height: auto;
+    margin: 0;
+    line-height: normal;*/
+    font-size: 2em;
+}
+
+.navbar.navbar-static-top,
+.navbar.navbar-fixed-top {
+    margin-bottom: 0;
+    /*background: rgba(25, 25, 25, 0.8);*/
+    background: transparent;
+    /*background: rgba(35,40,85,0.8);*/
+}
+
+.navbar a {
+    /*color: #757575;*/
+    color: #76739c;
+}
+
+.nav > li > a:hover, .nav > li > a:focus {
+    background: none;
+    color: #FFF;
+}
+
+.navbar.center {
+    text-align: center;
+}
+
+.navbar.center .nav {
+    display:inline-block;
+    float: none;
+}
+
+.section article {
+  max-width: 75em;
+  margin-left: auto;
+  margin-right: auto;
+}
+article, aside, details, figcaption, figure, footer, header, hgroup, main, nav, section, summary {
+  display: block;
+}
+
+.section.feature {
+    height: 100%;
+    width: 100%;
+    padding: 0;
+    background: #c32f34 url("../images/cover-castle.png") no-repeat center center fixed;
+    /*background: #c32f34 url("../images/low-poly01.jpg") no-repeat center center fixed;*/
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    background-size: cover;
+    display: table;
+    position: relative;
+    z-index: 100;
+}
+
+.overlay {
+  /*background: #2328d7;*/
+  /*background: rgba(35,40,85,0.8);*/
+  background: rgba(35,35,70,0.8);
+  /*background: rgba(25, 25, 25, 0.8);*/
+}
+
+.section.feature .overlay {
+    height: 100%;
+    width: 100%;
+    display: table-cell;
+    vertical-align: middle;
+    position: relative;
+    z-index: 10;
+}
+
+.section article {
+  max-width: 75em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section.feature .overlay .button {
+  padding: 0 0 5em;
+  width: 100%;
+  position: absolute;
+  z-index: 10;
+  bottom: 0;
+  left: 0;
+}
+
+.section.feature .overlay header {
+  padding: 0 1.875em;
+  margin-top: -80px;
+}
+
+.section.feature .overlay header .temp {
+  /*padding-bottom: 1.5625em;*/
+  color: #FFF;
+  font-weight: bold;
+  font-size: 4em;
+}
+
+.section.feature .overlay header h1 {
+  font-size: 1.375em;
+  line-height: 1.925em;
+  margin: 0;
+  color: #fff;
+  font-weight: 300;
+}
+
+abbr[title] {
+  border-bottom: 1px dotted;
+}
+
+button, .btn {
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  font-size: 0.75em;
+  line-height: 1.05em;
+  padding: 0.9375em 1.5625em;
+  color: #fff;
+  cursor: pointer;
+  border: 2px solid #fff;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: transparent;
+}
+
+button, .btn, #nav #nav-button, #nav ul, .item .icon, .section.feature .overlay header .temp, .section.feature .overlay .button, .section article header, .statistics .chart, .statistics .stat .circle-text {
+  text-align: center;
+}
+
+.section.white {
+  background: #fff;
+}
+
+#section-work {
+    height: 2200px;
+}
+
+@media screen and (min-width: 992px)
+.section article header {
+  float: left;
+  display: block;
+  margin-right: 1.96078%;
+  width: 49.01961%;
+  margin-left: 25.4902%;
+}
+@media screen and (min-width: 768px)
+.section article header {
+  float: left;
+  display: block;
+  margin-right: 1.96078%;
+  width: 66.01307%;
+  margin-left: 16.99346%;
+  padding-top: 4.6875rem;
+  padding-bottom: 4.6875rem;
+}
+
+.section article header h2 {
+  font-size: 2.1875em;
+  line-height: 3.0625em;
+  font-weight: 300;
+}
+button, .btn, .section article header h2 {
+  text-transform: uppercase;
+}
+
+.section article header p {
+  font-size: 1.25em;
+  line-height: 1.75em;
+}

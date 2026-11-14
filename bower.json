@@ -1,0 +1,22 @@
+{
+  "name": "skhale/stephenhale.com",
+  "version": "0.0.0",
+  "homepage": "http://www.stephenhale.com",
+  "authors": [
+    "Stephen Hale <skhale@gmail.com>"
+  ],
+  "description": "StephenHale.com Website",
+  "main": "web/index.php",
+  "license": "MIT",
+  "private": true,
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "test",
+    "tests"
+  ],
+  "dependencies": {
+    "polymer": "Polymer/polymer#~0.5.3"
+  }
+}
