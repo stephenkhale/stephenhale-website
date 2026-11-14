@@ -35,3 +35,16 @@ and compose mounts that file into the php container.
 
 - `db_data` volume: the MySQL database (named `stephenhale-website-legacy_db_data`).
 - `storage_app` volume: uploads and media (`storage/app`).
+
+## Archive
+
+Old pages taken off the site (`/resume-old`, `/finance-calculator`,
+`/experiment/es6-snake`, `/solar/calculator`) are in `archive/`, with their
+layouts and rendered snapshots. See `archive/README.md` to restore one.
+
+## Static files
+
+`src/resume.pdf` is the public resume (no phone number); regenerate it when the
+resume changes. `src/og-image.png` is the link-preview image. nginx only serves
+the files and folders listed in `.docker/nginx/conf.d/nginx.conf`; add new
+root-level files there.

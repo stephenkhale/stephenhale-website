@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1"/>
+
+    <title>Finance Calculator - StephenHale.com</title>
+
+    <link rel="stylesheet" href="https://stephenhale.com/combine/8fec4fd9058fb835713c826da8905816-1794695549">
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=PT+Sans:400,400italic,700|Abril+Fatface">
+	</head>
+<body>
+    <div class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="sidebar-about">
+            <h1>Stephen Hale</h1>
+            <p class="lead">Digital Architect</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="sidebar-nav-item" href="/">Home</a>
+            <a class="sidebar-nav-item" href="https://github.com/stephenkhale" target="_blank">Github</a>
+            <a href='https://linkedin.com/in/stephenhale' target="_blank">LinkedIn</a>
+        </nav>
+    </div>
+</div>
+    <div class="content container">
+        <div ng-app="calculator">
+
+
+<section id="worker-list" ng-controller="workerController">
+    <div class="panel" ng-repeat="worker in workers">
+        <header>
+            <h4 class="worker-name">{{ worker.name }}</h4>
+        </header>
+        <strong>Rate:</strong>
+        {{ worker.rate | currency }} per hour, {{ worker.rate * 2080 | currency }} annual
+    </div>
+</section>
+
+
+</div>
+
+<script src="//ajax.googleapis.com/ajax/libs/angularjs/1.3.12/angular.min.js"></script>
+<script>
+    angular.module('calculator', [])
+    .controller('workerController', ['$scope', function($scope) {
+        $scope.workers = [
+            {
+                name: 'Stephen',
+                rate: 48.653846
+            }, {
+                name: 'Andrea',
+                rate: 12
+            }
+        ];
+    }]);
+</script>    </div>
+
+    </body>
+</html>

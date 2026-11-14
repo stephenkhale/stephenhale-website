@@ -21,8 +21,10 @@
         --blue-light: #6a9fe8;
         --blue-sky: #7ab8f5;
         --blue-pale: #a0b8e0;
-        --text-dim: #2e4a7a;
-        --text-mid: #5a7aac;
+        --text-dim: #6585b8;
+        /* text on cards and meta lines: kept at 4.5:1+ contrast on --bg-card */
+        --text-meta: #6585b8;
+        --text-mid: #7392c4;
         --text-body: #8aaad4;
         --text-primary: #dce6f5;
         --text-white: #f0f5ff;
@@ -35,6 +37,9 @@
         --tag-inf-bg: #0c1420;
         --tag-inf-text: #5a8fcf;
         --tag-inf-border: #1a2e4a;
+        --tag-ai-bg: #140e22;
+        --tag-ai-text: #c3a6f0;
+        --tag-ai-border: #3a2a5c;
     }
 
     html {
@@ -224,7 +229,7 @@
     .hero-role {
         font-family: 'Space Mono', monospace;
         font-size: 11px;
-        color: var(--blue-mid);
+        color: var(--text-meta);
         margin-top: 1.1rem;
         letter-spacing: 1.2px;
         line-height: 1.8;
@@ -371,7 +376,7 @@
     .card-date {
         font-family: 'Space Mono', monospace;
         font-size: 10px;
-        color: var(--blue-dim);
+        color: var(--text-meta);
         margin-bottom: 0.65rem;
     }
 
@@ -500,7 +505,7 @@
     .edu-detail {
         font-family: 'Space Mono', monospace;
         font-size: 10px;
-        color: var(--blue-mid);
+        color: var(--text-meta);
         letter-spacing: 0.5px;
     }
 
@@ -519,7 +524,7 @@
     .footer-text {
         font-family: 'Space Mono', monospace;
         font-size: 10px;
-        color: var(--blue-mid);
+        color: var(--text-meta);
         letter-spacing: 0.5px;
     }
 
@@ -600,4 +605,14 @@
         .skills-grid {
             grid-template-columns: 1fr;
         }
+    }
+    /* ─── AI skill group ─── */
+    .skill-group-name.ai {
+        color: var(--tag-ai-text);
+    }
+
+    .tag.ai {
+        background: var(--tag-ai-bg);
+        color: var(--tag-ai-text);
+        border: 0.5px solid var(--tag-ai-border);
     }
