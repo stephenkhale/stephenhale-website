@@ -1,0 +1,15 @@
+name: Legacy
+description: Legacy Design from StephenHale.com
+author: Stephen Hale
+authorUrl: 'http://stephenhale.com/'
+
+form:
+    fields:
+        site_name:
+            label: Site name
+            comment: The website name as it should appear on the front-end
+            default: My Site
+        site_description:
+            label: Site Description
+            comment: The website description or slogan
+            default: 

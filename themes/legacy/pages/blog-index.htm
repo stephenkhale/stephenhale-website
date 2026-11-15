@@ -1,0 +1,42 @@
+title = "Blog Home"
+url = "/blog"
+layout = "Updated"
+hidden = "1"
+
+[blogPosts posts]
+pageNumber = "{{ :page }}"
+postsPerPage = "10"
+noPostsMessage = "No posts found"
+sortOrder = "published_at desc"
+categoryPage = "blog-index"
+postPage = "blog/post"
+==
+{% for post in posts %}
+    <div class="post-preview">
+        <a href="{{ post.url }}">
+            <h2 class="post-title">
+                {{ post.title }}
+            </h2>
+        </a>
+        {% if post.excerpt %}
+            <h4 class="post-subtitle">
+                {{ post.excerpt }}
+            </h4>
+        {% endif %}
+        <span class="post-meta">Published on {{ post.published_at|date('F jS, Y') }}</span><br/>
+        {% for category in post.categories %}
+            <a href="{{ 'category' | page({ slug: category.slug }) }}">
+                <span class="label label-primary">{{ category.name }}</span>
+            </a>
+        {% endfor %}
+    </div>
+    <hr>
+    {% else %}
+    <h2>No posts found.</h2>
+{% endfor %}
+
+<ul class="pager">
+    <li class="next">
+        <a href="{{ 'posts' | page }}">Older Posts &rarr;</a>
+    </li>
+</ul>

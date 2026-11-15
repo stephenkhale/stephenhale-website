@@ -1,0 +1,47 @@
+title = "Blog Post"
+url = "/blog/:slug"
+layout = "Updated"
+hidden = "1"
+
+[blogPost post]
+slug = "{{ :slug }}"
+categoryPage = "blog-index"
+==
+<header class="intro-header" style="
+            {% if post.featured_images.isEmpty() %}
+                background-image: url('{{ "/assets/images/post-sample-image.jpg"|theme }}')
+            {% else %}
+                background-image: url('{{ post.featured_images.first().getPath() }}')
+            {% endif %}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <h1>{{ post.title }}</h1>
+                    <span class="meta">Published on {{ post.published_at|date("F jS, Y") }}</span><br/>
+                    {% for category in post.categories %}
+                    <a href="{{ 'category'|page({slug: category.slug }) }}">
+                        <span class="label label-primary">{{ category.name }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<br/><br/>
+<article>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                {{ post.content_html|raw }}
+            </div>
+        </div>
+        <div class="row">
+            <hr/>
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                {% partial 'blog/comments' %}
+            </div>
+        </div>
+    </div>
+</article>
