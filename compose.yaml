@@ -42,6 +42,14 @@ services:
   mysql:
     image: mysql:9.6
     restart: unless-stopped
+    # Sized for a 2 GB VPS shared with Pangolin and Portfolio Tracker (2026-11-14).
+    # The site has about 16 MB of data, so a 64 MB buffer pool holds all of it.
+    # performance_schema alone took about 300 MB.
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=64M
+      - --max-connections=30
+      - --mysqlx=OFF
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: app
