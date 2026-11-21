@@ -58,10 +58,13 @@ services:
     healthcheck:
       # php runs migrations on start, so it waits for this
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
-      interval: 5s
+      # checked every 60s once up (the 1 vCPU VPS paid for a check every 5s); fast checks
+      # only while starting, so php still starts as soon as MySQL is ready
+      interval: 60s
       timeout: 5s
-      retries: 30
-      start_period: 10s
+      retries: 3
+      start_period: 90s
+      start_interval: 5s
     volumes:
       - db_data:/var/lib/mysql
     networks:
