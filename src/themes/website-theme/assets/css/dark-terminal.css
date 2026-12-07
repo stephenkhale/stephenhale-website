@@ -17,14 +17,14 @@
         --blue-dim: #1e3a6e;
         --blue-mid: #2e4a7a;
         --blue-acc: #3b6fcf;
-        --blue-bright: #4d82d6;
+        --blue-bright: #7aa5dd;
         --blue-light: #6a9fe8;
         --blue-sky: #7ab8f5;
         --blue-pale: #a0b8e0;
-        --text-dim: #6585b8;
-        /* text on cards and meta lines: kept at 4.5:1+ contrast on --bg-card */
-        --text-meta: #6585b8;
-        --text-mid: #7392c4;
+        /* secondary text: about 7:1 or better on --bg-raised so small text stays readable */
+        --text-dim: #8aaad4;
+        --text-meta: #8aaad4;
+        --text-mid: #a0b8e0;
         --text-body: #8aaad4;
         --text-primary: #dce6f5;
         --text-white: #f0f5ff;
@@ -35,7 +35,7 @@
         --tag-be-text: #a0a0e0;
         --tag-be-border: #2a2a4a;
         --tag-inf-bg: #0c1420;
-        --tag-inf-text: #5a8fcf;
+        --tag-inf-text: #7aa5dd;
         --tag-inf-border: #1a2e4a;
         --tag-ai-bg: #140e22;
         --tag-ai-text: #c3a6f0;
@@ -143,7 +143,7 @@
     .topbar-url {
         font-family: 'Space Mono', monospace;
         font-size: 11px;
-        color: var(--blue-dim);
+        color: #6585b8;
         margin-left: 10px;
         letter-spacing: 0.5px;
     }
@@ -155,7 +155,7 @@
     .topbar-status {
         font-family: 'Space Mono', monospace;
         font-size: 10px;
-        color: var(--blue-dim);
+        color: #6585b8;
         letter-spacing: 1px;
     }
 
@@ -223,12 +223,12 @@
 
     .hero-name .outline {
         color: transparent;
-        -webkit-text-stroke: 1.5px var(--blue-acc);
+        -webkit-text-stroke: 2.5px var(--blue-light);
     }
 
     .hero-role {
         font-family: 'Space Mono', monospace;
-        font-size: 11px;
+        font-size: 13px;
         color: var(--text-meta);
         margin-top: 1.1rem;
         letter-spacing: 1.2px;
@@ -245,10 +245,10 @@
 
     .hero-link {
         font-family: 'Space Mono', monospace;
-        font-size: 11px;
+        font-size: 12px;
         color: var(--blue-light);
         text-decoration: none;
-        border: 0.5px solid var(--border-hi);
+        border: 1px solid #4a6aa0;
         padding: 7px 18px;
         border-radius: 4px;
         text-align: center;
@@ -272,8 +272,8 @@
     }
 
     .summary-text {
-        font-size: 13.5px;
-        line-height: 1.8;
+        font-size: 16px;
+        line-height: 1.75;
         color: var(--text-mid);
         border-left: 2px solid var(--blue-dim);
         padding-left: 1.1rem;
@@ -288,8 +288,8 @@
     /* ─── Section label ─── */
     .section-label {
         font-family: 'Space Mono', monospace;
-        font-size: 9px;
-        letter-spacing: 3.5px;
+        font-size: 11px;
+        letter-spacing: 1.5px;
         color: var(--blue-bright);
         text-transform: uppercase;
         margin-bottom: 1.25rem;
@@ -346,8 +346,8 @@
 
     .card-epoch {
         font-family: 'Space Mono', monospace;
-        font-size: 9px;
-        letter-spacing: 3px;
+        font-size: 11px;
+        letter-spacing: 1.5px;
         color: var(--text-dim);
         text-transform: uppercase;
         margin-bottom: 0.65rem;
@@ -367,7 +367,7 @@
 
     .card-company {
         font-family: 'Space Mono', monospace;
-        font-size: 10px;
+        font-size: 12px;
         color: var(--blue-bright);
         margin-bottom: 4px;
         letter-spacing: 0.3px;
@@ -375,14 +375,14 @@
 
     .card-date {
         font-family: 'Space Mono', monospace;
-        font-size: 10px;
+        font-size: 12px;
         color: var(--text-meta);
         margin-bottom: 0.65rem;
     }
 
     .card-desc {
-        font-size: 12px;
-        line-height: 1.7;
+        font-size: 15px;
+        line-height: 1.6;
         color: var(--text-mid);
     }
 
@@ -394,7 +394,7 @@
 
     .card-bullets li {
         font-family: 'Space Mono', monospace;
-        font-size: 10.5px;
+        font-size: 13px;
         color: var(--text-mid);
         padding: 3px 0 3px 14px;
         position: relative;
@@ -420,8 +420,8 @@
 
     .skill-group-name {
         font-family: 'Space Mono', monospace;
-        font-size: 9px;
-        letter-spacing: 2.5px;
+        font-size: 11px;
+        letter-spacing: 1.5px;
         text-transform: uppercase;
         margin-bottom: 0.6rem;
     }
@@ -446,7 +446,7 @@
 
     .tag {
         font-family: 'Space Mono', monospace;
-        font-size: 10px;
+        font-size: 12px;
         padding: 3px 9px;
         border-radius: 3px;
         letter-spacing: 0.3px;
@@ -504,7 +504,7 @@
 
     .edu-detail {
         font-family: 'Space Mono', monospace;
-        font-size: 10px;
+        font-size: 12px;
         color: var(--text-meta);
         letter-spacing: 0.5px;
     }
@@ -523,14 +523,14 @@
 
     .footer-text {
         font-family: 'Space Mono', monospace;
-        font-size: 10px;
+        font-size: 12px;
         color: var(--text-meta);
         letter-spacing: 0.5px;
     }
 
     .footer-badge {
         font-family: 'Space Mono', monospace;
-        font-size: 9px;
+        font-size: 11px;
         background: var(--tag-fe-bg);
         color: var(--blue-light);
         border: 0.5px solid var(--border-hi);
@@ -630,4 +630,30 @@
         background: var(--tag-ai-bg);
         color: var(--tag-ai-text);
         border: 0.5px solid var(--tag-ai-border);
+    }
+
+    /* ─── Keyboard focus ─── */
+    a:focus-visible {
+        outline: 2px solid var(--blue-sky);
+        outline-offset: 3px;
+    }
+
+    .hero-link:focus-visible {
+        background: var(--border-dim);
+        color: var(--blue-sky);
+    }
+
+    /* ─── Reduced motion ─── */
+    /* content only fades in through the animation, so it is fully visible without it */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
     }
