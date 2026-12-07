@@ -1,12 +1,9 @@
-# stephenhale.com, deployed by Komodo (stack `stephenhale-website` on server
-# skh-prod-web-1). Komodo writes the stack environment to ./.env; it holds the
-# Winter CMS settings (APP_*, DB_*, ...) and MYSQL_ROOT_PASSWORD / MYSQL_PASSWORD.
-# Komodo writes it root-only (0600); the stack's pre-deploy command
-# `chgrp 82 .env && chmod 640 .env` lets www-data (uid/gid 82) in php read it.
+# stephenhale.com: Winter CMS on php-fpm, nginx in front, and MySQL.
 #
-# The Komodo stack sets project_name `stephenhale-website-legacy` so the
-# container names (Pangolin targets) and the db_data volume stay the same as
-# before the move to Komodo.
+# Settings come from ./.env: the Winter CMS settings (APP_*, DB_*, ...) and
+# MYSQL_ROOT_PASSWORD / MYSQL_PASSWORD for the mysql service. The file is
+# mounted into php, where it runs as www-data (uid/gid 82), so www-data must be
+# able to read it (for example group 82 with mode 640).
 
 services:
   php:
@@ -42,9 +39,9 @@ services:
   mysql:
     image: mysql:9.6
     restart: unless-stopped
-    # Sized for a 2 GB VPS shared with Pangolin and Portfolio Tracker (2026-11-14).
-    # The site has about 16 MB of data, so a 64 MB buffer pool holds all of it.
-    # performance_schema alone took about 300 MB.
+    # Tuned for a small server. The site has about 16 MB of data, so a 64 MB
+    # buffer pool holds all of it, and turning off performance_schema saves
+    # about 300 MB of memory.
     command:
       - --performance-schema=OFF
       - --innodb-buffer-pool-size=64M
@@ -58,8 +55,8 @@ services:
     healthcheck:
       # php runs migrations on start, so it waits for this
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
-      # checked every 60s once up (the 1 vCPU VPS paid for a check every 5s); fast checks
-      # only while starting, so php still starts as soon as MySQL is ready
+      # checked every 60s once up (frequent checks cost CPU on a small server); fast
+      # checks only while starting, so php still starts as soon as MySQL is ready
       interval: 60s
       timeout: 5s
       retries: 3
