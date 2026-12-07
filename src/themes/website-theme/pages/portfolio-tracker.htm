@@ -1,0 +1,263 @@
+url = "/projects/portfolio-tracker"
+layout = "dark-terminal"
+title = "Portfolio Tracker"
+meta_title = "Portfolio Tracker — a case study by Stephen Hale"
+meta_description = "Portfolio Tracker: a self-hosted Laravel, Filament and PostgreSQL app that replaced a hand-kept spreadsheet with tax lots, full-precision distributions, corporate actions and options premium."
+is_hidden = 0
+==
+<div class="cs">
+
+<!-- Hero -->
+<div class="hero cs-hero">
+  <div>
+    <div class="hero-prompt">~/projects $ cat portfolio-tracker.md<span class="cursor"></span></div>
+    <h1 class="hero-name cs-title">
+      PORTFOLIO<br>
+      <span class="outline">TRACKER</span>
+    </h1>
+    <p class="hero-role">
+      // case study · independent project · 2026<br>
+      // a self-hosted ledger for tax lots, income and options
+    </p>
+  </div>
+  <div class="hero-links">
+    <a class="hero-link" href="/">← back to resume</a>
+    <a class="hero-link" href="#architecture">architecture ↓</a>
+    <a class="hero-link" href="#workflow">how it was built ↓</a>
+    <a class="hero-link" href="mailto:stephen@stephenhale.com?subject=Portfolio%20Tracker">find out more →</a>
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="summary-strip">
+  <p class="summary-text">
+    An application for tracking transactions, options and returns across multiple brokerage accounts. It replaced a Google Sheet I kept by hand with a real ledger: every buy is its own tax lot, distributions are worked out per lot at full precision, and cost basis stays accurate through splits, mergers, spinoffs and return of capital. It pulls prices and dividend data from a market data API, and it's self-hosted with single sign-on to keep authentication simple across multiple users.
+  </p>
+</div>
+
+<div class="body">
+
+  <!-- At a glance -->
+  <section aria-labelledby="cs-glance">
+    <h2 class="section-label" id="cs-glance">// at a glance</h2>
+    <ul class="cs-stats">
+      <li class="cs-stat"><span class="cs-stat-value">46</span><span class="cs-stat-label">of 48 scoped features shipped</span></li>
+      <li class="cs-stat"><span class="cs-stat-value">80+</span><span class="cs-stat-label">versioned releases since v0.0.1</span></li>
+      <li class="cs-stat"><span class="cs-stat-value">max</span><span class="cs-stat-label">Larastan level, plus a no-float rule</span></li>
+      <li class="cs-stat"><span class="cs-stat-value">1 day</span><span class="cs-stat-label">first commit to production foundation</span></li>
+    </ul>
+  </section>
+
+  <!-- Why -->
+  <section aria-labelledby="cs-why">
+    <h2 class="section-label" id="cs-why">// why build it</h2>
+    <div class="cs-why">
+      <div class="cs-why-col">
+        <h3 class="cs-h3">Before: a spreadsheet</h3>
+        <ul class="card-bullets cs-list">
+          <li>Every buy, sell and payout typed in by hand</li>
+          <li>Lot-level cost and profit worked out by hand</li>
+          <li>Splits and other corporate actions patched in by hand</li>
+          <li>Income tracking split across other apps (Snowball, Wealthbee)</li>
+        </ul>
+      </div>
+      <div class="cs-why-arrow" aria-hidden="true">→</div>
+      <div class="cs-why-col">
+        <h3 class="cs-h3">After: a ledger</h3>
+        <ul class="card-bullets cs-list">
+          <li>Owners, accounts and brokerages (Individual, IRA, HSA) in one place</li>
+          <li>Each buy is a tax lot; sells pick lots by specific lot, FIFO, lowest or highest cost</li>
+          <li>Payouts spotted from market data and confirmed against the broker</li>
+          <li>Corporate actions rewrite basis correctly, with the history kept</li>
+          <li>History and broker CSV imports to bring the old records in</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section aria-labelledby="cs-features">
+    <h2 class="section-label" id="cs-features">// what it does</h2>
+    <div class="exp-grid cs-features">
+      <div class="exp-card">
+        <div class="card-epoch">ledger</div>
+        <h3 class="card-title">Tax lots &amp; sells</h3>
+        <p class="card-desc">Every buy is its own lot. Sells match by specific lot, FIFO, lowest cost or highest cost, and feed a realized gains report.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">income</div>
+        <h3 class="card-title">Distributions to full precision</h3>
+        <p class="card-desc">Payouts are detected from market data and allocated per lot from the full-precision rate, then confirmed against the broker. Reinvestments (DRIP) link back to the payout.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">corporate actions</div>
+        <h3 class="card-title">Splits, mergers &amp; spinoffs</h3>
+        <p class="card-desc">Splits and reverse splits, ticker changes and mergers, spinoffs, and return of capital (estimates, then finals from the 1099) all keep cost basis right.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">options</div>
+        <h3 class="card-title">Options premium</h3>
+        <p class="card-desc">Option trades grouped into strategies, with premium earned and a strategy breakeven, counted toward what each holding has paid back.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">cost</div>
+        <h3 class="card-title">Two cost views</h3>
+        <p class="card-desc">The true tax-lot basis that matches the broker, beside an adjusted cost that subtracts the distributions and option premium a holding has earned.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">income</div>
+        <h3 class="card-title">Income calendar</h3>
+        <p class="card-desc">Received, declared and estimated payouts by day and month, received before upcoming, with each status shown in words as well as color.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">insights</div>
+        <h3 class="card-title">Dashboard &amp; analytics</h3>
+        <p class="card-desc">Allocation and performance, a security page with IRR and a comparison to SPY, dividend analytics with yield on cost, and a monthly report.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">data</div>
+        <h3 class="card-title">Market data &amp; imports</h3>
+        <p class="card-desc">Prices, payouts and the trading calendar from a market data API on a background worker. History, broker CSV and return-of-capital imports.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section aria-labelledby="cs-ui">
+    <h2 class="section-label" id="cs-ui">// what it looks like</h2>
+    <p class="cs-note"><strong>Real screenshots, sample data.</strong> The dashboard is shown in the app's light and dark modes; the other two are in dark mode. The owner, accounts, holdings and amounts are made up.</p>
+
+    <figure class="cs-figure cs-shot">
+      <img src="{{ 'assets/images/portfolio-tracker/app-dashboard.webp'|theme }}" width="1440" height="990" loading="lazy" decoding="async"
+           alt="Portfolio Tracker dashboard in light mode, changing to dark mode along a diagonal toward the right side. A sidebar lists Dashboard, Holdings, Sales, Strategies, Taxes, Performance, Analytics, Distributions, Calendar, Income, Corporate actions, Owners, Accounts, Imports and Categories. The main panel shows income for the past 12 months as a stacked bar chart of dividends and option premium, a 12-month income forecast, and cards for portfolio value, total profit, forward income and premium this year.">
+      <figcaption>Dashboard: income over the past year split into dividends and option premium, with the forecast and portfolio totals. Sample data, light and dark mode.</figcaption>
+    </figure>
+
+    <figure class="cs-figure cs-shot">
+      <img src="{{ 'assets/images/portfolio-tracker/app-security.webp'|theme }}" width="1440" height="1090" loading="lazy" decoding="async"
+           alt="Portfolio Tracker security page for VTI in dark mode. It shows the last price, cards for cost basis, adjusted cost, unrealized gain, income received, yield on cost and total profit, and a one-year price chart with buy markers and a dashed line at the average cost per share.">
+      <figcaption>Security page: tax-lot cost basis beside the adjusted cost after income, yield on cost and total profit, over a price chart marked with each buy. Sample data, dark mode.</figcaption>
+    </figure>
+
+    <figure class="cs-figure cs-shot">
+      <img src="{{ 'assets/images/portfolio-tracker/app-calendar.webp'|theme }}" width="1440" height="1100" loading="lazy" decoding="async"
+           alt="Portfolio Tracker income calendar for December in dark mode. A summary shows income received so far, still expected and the month total, with a bar split into received, pending, declared and estimated. Below, a month grid marks received payouts, pending payouts, ex-dividend dates and option expirations on their days.">
+      <figcaption>Income calendar: received, pending and declared payouts by day, with ex-dividend dates and option expirations. Sample data, dark mode.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Numbers -->
+  <section aria-labelledby="cs-numbers">
+    <h2 class="section-label" id="cs-numbers">// numbers you can trust</h2>
+    <div class="cs-split">
+      <div>
+        <p class="cs-p">Money is never a float anywhere in the app. Values are stored as exact decimals in PostgreSQL and handled as <code>BigDecimal</code> in PHP. A custom PHPStan rule fails the build if a float creeps in, and an architecture test fails it if a screen formats a number itself instead of going through the shared number kit.</p>
+        <ul class="card-bullets cs-list">
+          <li>Rounding is half up, once, from the exact value</li>
+          <li>Totals are summed exactly in the database across every page of results</li>
+          <li>A cell that hides digits shows the full stored value on hover and keyboard focus</li>
+        </ul>
+      </div>
+      <div class="cs-table-wrap" role="region" aria-labelledby="cs-kinds-cap" tabindex="0">
+        <table class="cs-table cs-kinds">
+          <caption id="cs-kinds-cap">How each kind of number is stored and shown</caption>
+          <thead>
+            <tr><th scope="col">Kind</th><th scope="col">Stored as</th><th scope="col">Shown as</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">money</th><td><code>NUMERIC(20,4)</code></td><td class="cs-num">1,234.56</td></tr>
+            <tr><th scope="row">quantity</th><td><code>NUMERIC(24,8)</code></td><td class="cs-num">12.5</td></tr>
+            <tr><th scope="row">price</th><td><code>NUMERIC(20,10)</code></td><td class="cs-num">45.1234</td></tr>
+            <tr><th scope="row">rate</th><td><code>NUMERIC(20,10)</code></td><td class="cs-num">0.123457 <span class="cs-muted">(full value on focus)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section aria-labelledby="architecture">
+    <h2 class="section-label" id="architecture">// stack &amp; architecture</h2>
+
+    <figure class="cs-figure">
+      <div class="cs-arch" role="img" aria-label="Architecture: a browser signs in through a reverse proxy with single sign-on to the Laravel web app. The web app, a queue worker, a scheduler and a market data worker share a PostgreSQL 18 database. The market data worker pulls prices and payouts from a market data API. A backup service takes nightly backups.">
+        <div class="cs-arch-row">
+          <div class="cs-node cs-node-ext"><span class="cs-node-title">Browser</span><span class="cs-node-sub">desktop first, readable on a phone</span></div>
+        </div>
+        <div class="cs-arrow" aria-hidden="true">↓ https</div>
+        <div class="cs-arch-row">
+          <div class="cs-node cs-node-edge"><span class="cs-node-title">Reverse proxy</span><span class="cs-node-sub">single sign-on</span></div>
+        </div>
+        <div class="cs-arrow" aria-hidden="true">↓</div>
+        <div class="cs-zone">
+          <div class="cs-zone-label">Container stack</div>
+          <div class="cs-arch-grid">
+            <div class="cs-node cs-node-app"><span class="cs-node-title">web</span><span class="cs-node-sub">Laravel 13 · Filament 5 · Livewire 4</span></div>
+            <div class="cs-node cs-node-app"><span class="cs-node-title">worker</span><span class="cs-node-sub">queued jobs</span></div>
+            <div class="cs-node cs-node-app"><span class="cs-node-title">scheduler</span><span class="cs-node-sub">scheduled tasks</span></div>
+            <div class="cs-node cs-node-app"><span class="cs-node-title">market-data-worker</span><span class="cs-node-sub">prices, payouts, calendar</span></div>
+          </div>
+          <div class="cs-arrow" aria-hidden="true">↓</div>
+          <div class="cs-arch-grid cs-arch-grid-2">
+            <div class="cs-node cs-node-db"><span class="cs-node-title">PostgreSQL 18</span><span class="cs-node-sub">exact NUMERIC ledger</span></div>
+            <div class="cs-node cs-node-db"><span class="cs-node-title">backup</span><span class="cs-node-sub">nightly backups</span></div>
+          </div>
+        </div>
+        <div class="cs-arrow" aria-hidden="true">↑ market data</div>
+        <div class="cs-arch-row">
+          <div class="cs-node cs-node-ext"><span class="cs-node-title">Market data API</span></div>
+        </div>
+      </div>
+      <figcaption>Runtime architecture. Everything is self-hosted except the market data feed.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <ol class="cs-pipe" aria-label="CI pipeline, in order">
+        <li class="cs-step"><span class="cs-step-k">push / MR</span><span class="cs-step-v">self-hosted Git server</span></li>
+        <li class="cs-step"><span class="cs-step-k">lint</span><span class="cs-step-v">code style and static analysis at the strictest level</span></li>
+        <li class="cs-step"><span class="cs-step-k">test</span><span class="cs-step-v">unit and feature tests, in parallel on a real database</span></li>
+        <li class="cs-step"><span class="cs-step-k">browser</span><span class="cs-step-v">headless browser tests, phone and desktop widths, light and dark</span></li>
+        <li class="cs-step"><span class="cs-step-k">build</span><span class="cs-step-v">container image built on main</span></li>
+        <li class="cs-step"><span class="cs-step-k">release</span><span class="cs-step-v">vX.Y.Z tag deploys production</span></li>
+      </ol>
+      <figcaption>CI on every push. A version tag promotes the image main already tested; each release records its migrations and a rollback target.</figcaption>
+    </figure>
+
+    <div class="skills-grid cs-stack">
+      <div class="skill-group">
+        <h3 class="skill-group-name be">application</h3>
+        <div class="tag-row"><span class="tag be">Laravel 13</span><span class="tag be">PHP 8.4</span><span class="tag be">Filament 5</span><span class="tag be">Livewire 4</span></div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-group-name fe">data</h3>
+        <div class="tag-row"><span class="tag fe">PostgreSQL 18</span><span class="tag fe">BigDecimal</span><span class="tag fe">market data API</span></div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-group-name inf">quality</h3>
+        <div class="tag-row"><span class="tag inf">Pest</span><span class="tag inf">browser tests</span><span class="tag inf">Larastan</span><span class="tag inf">Pint</span><span class="tag inf">axe checks</span></div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-group-name ai">operations</h3>
+        <div class="tag-row"><span class="tag ai">Docker Compose</span><span class="tag ai">GitLab CI</span><span class="tag ai">Kaniko</span><span class="tag ai">SSO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section aria-labelledby="workflow">
+    <h2 class="section-label" id="workflow">// how it was built</h2>
+    <p class="cs-p cs-lede">Spec-driven and AI-assisted. A living scope lists every feature; each real decision gets a numbered spec before any code; AI coding agents build from the spec and then prove it. I make the decisions and decide when a feature is done.</p>
+  </section>
+
+  <!-- Code -->
+  <section aria-labelledby="cs-code" class="cs-cta">
+    <h2 class="section-label" id="cs-code">// the code</h2>
+    <p class="cs-p">The repository is private on a self-hosted Git server, because the app holds real financial data. I'm happy to answer questions about how it works.</p>
+    <div class="cs-cta-links">
+      <a class="hero-link" href="mailto:stephen@stephenhale.com?subject=Portfolio%20Tracker">find out more →</a>
+      <a class="hero-link" href="/">← back to resume</a>
+    </div>
+  </section>
+
+</div><!-- /body -->
+</div><!-- /cs -->

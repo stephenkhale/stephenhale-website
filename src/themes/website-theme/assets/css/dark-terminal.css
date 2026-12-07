@@ -657,3 +657,511 @@
             transition: none !important;
         }
     }
+
+    /* ─── Project card link (home) ─── */
+    .card-link {
+        display: inline-block;
+        margin-top: 0.85rem;
+        font-family: 'Space Mono', monospace;
+        font-size: 13px;
+        color: var(--blue-sky);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .card-link:hover {
+        color: var(--text-white);
+    }
+
+    /* ─── Case study page (/projects/portfolio-tracker) ─── */
+    /* text colors here are 7:1 or better on --bg-base, --bg-raised and --bg-card */
+    .cs h2.section-label,
+    .cs .skill-group-name {
+        font-weight: 400;
+    }
+
+    .cs section {
+        margin-bottom: 3rem;
+    }
+
+    .cs code {
+        font-family: 'Space Mono', monospace;
+        font-size: 0.9em;
+        color: var(--blue-sky);
+    }
+
+    .cs-title {
+        overflow-wrap: anywhere;
+    }
+
+    .cs .hero-role {
+        font-size: 13px;
+    }
+
+    .cs-p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--text-mid);
+        max-width: 72ch;
+        margin-bottom: 1rem;
+    }
+
+    /* intro of How it was built: the whole section, so it runs the full width */
+    .cs-lede {
+        max-width: none;
+        margin-bottom: 0;
+    }
+
+    .cs-note {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--text-mid);
+        margin-bottom: 1.25rem;
+    }
+
+    .cs-note strong {
+        color: var(--text-primary);
+    }
+
+    .cs-h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text-white);
+        margin-bottom: 0.6rem;
+    }
+
+    .cs .card-desc {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .cs .card-title {
+        font-size: 17px;
+        margin-bottom: 0.45rem;
+    }
+
+    .cs-list li {
+        font-size: 14px;
+    }
+
+    .cs-list li::before {
+        color: var(--blue-sky);
+    }
+
+    /* at a glance */
+    .cs-stats {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+    }
+
+    .cs-stat {
+        background: var(--bg-raised);
+        border: 0.5px solid var(--border-mid);
+        border-radius: 8px;
+        padding: 1.1rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    /* Syne 700 like the card titles; --blue-pale is 9:1 on --bg-raised */
+    .cs-stat-value {
+        font-family: 'Syne', sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--blue-pale);
+        letter-spacing: 0;
+        line-height: 1.15;
+    }
+
+    .cs-stat-label {
+        font-family: 'Space Mono', monospace;
+        font-size: 13px;
+        color: var(--text-mid);
+        line-height: 1.5;
+    }
+
+    /* why */
+    .cs-why {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 1.25rem;
+        align-items: stretch;
+    }
+
+    .cs-why-col {
+        background: var(--bg-raised);
+        border: 0.5px solid var(--border-mid);
+        border-radius: 8px;
+        padding: 1.25rem 1.35rem;
+    }
+
+    .cs-why-arrow {
+        align-self: center;
+        font-size: 28px;
+        color: var(--blue-sky);
+    }
+
+    .cs-features {
+        margin-bottom: 0;
+    }
+
+    /* UI previews */
+    .cs-figure {
+        margin: 0 0 2rem;
+    }
+
+    .cs-figure figcaption {
+        font-family: 'Space Mono', monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--text-dim);
+        margin-top: 0.75rem;
+    }
+
+    .cs-num {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .cs .cs-muted {
+        color: var(--text-dim);
+    }
+
+    .cs-table-wrap {
+        overflow-x: auto;
+        border-radius: 8px;
+        border: 0.5px solid var(--border-mid);
+        background: var(--bg-card);
+    }
+
+    .cs-table-wrap:focus-visible {
+        outline: 2px solid var(--blue-sky);
+        outline-offset: 3px;
+    }
+
+    .cs-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        color: var(--text-primary);
+    }
+
+    .cs-table caption {
+        text-align: left;
+        font-family: 'Space Mono', monospace;
+        font-size: 13px;
+        color: var(--text-mid);
+        padding: 0.75rem 1rem 0.25rem;
+    }
+
+    .cs-table th,
+    .cs-table td {
+        padding: 0.55rem 1rem;
+        border-bottom: 0.5px solid var(--border-mid);
+        text-align: left;
+        vertical-align: top;
+        white-space: nowrap;
+    }
+
+    .cs-table thead th {
+        font-family: 'Space Mono', monospace;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .cs-table tbody th {
+        font-weight: 400;
+    }
+
+    .cs-table tfoot th,
+    .cs-table tfoot td {
+        border-bottom: none;
+        font-weight: 700;
+        color: var(--text-white);
+    }
+
+    .cs-kinds td,
+    .cs-kinds th {
+        white-space: normal;
+    }
+
+    /* income calendar */
+
+    /* numbers */
+    .cs-split {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    /* architecture */
+    .cs-arch {
+        background: var(--bg-deep);
+        border: 1px solid var(--border-hi);
+        border-radius: 10px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cs-arch-row {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .cs-node {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 0.7rem 1rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-hi);
+        background: var(--bg-card);
+        min-width: 220px;
+        text-align: center;
+    }
+
+    .cs-node-title {
+        font-family: 'Space Mono', monospace;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-white);
+    }
+
+    .cs-node-sub {
+        font-size: 13px;
+        color: var(--text-mid);
+    }
+
+    .cs-node-edge {
+        border-color: var(--tag-ai-border);
+        background: var(--tag-ai-bg);
+    }
+
+    .cs-node-edge .cs-node-title {
+        color: var(--tag-ai-text);
+    }
+
+    .cs-node-db {
+        border-color: var(--tag-fe-border);
+        background: var(--tag-fe-bg);
+    }
+
+    .cs-node-db .cs-node-title {
+        color: var(--tag-fe-text);
+    }
+
+    .cs-node-ext {
+        border-style: dashed;
+    }
+
+    .cs-arrow {
+        font-family: 'Space Mono', monospace;
+        font-size: 13px;
+        color: var(--blue-sky);
+        padding: 0.45rem 0;
+        text-align: center;
+    }
+
+    .cs-zone {
+        width: 100%;
+        border: 1px dashed var(--border-hi);
+        border-radius: 10px;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cs-zone-label {
+        font-family: 'Space Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin-bottom: 0.75rem;
+    }
+
+    .cs-arch-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.75rem;
+    }
+
+    .cs-arch-grid .cs-node {
+        min-width: 0;
+    }
+
+    .cs-arch-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 320px));
+        justify-content: center;
+    }
+
+    .cs-pipe {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0.5rem;
+        counter-reset: step;
+    }
+
+    .cs-step {
+        position: relative;
+        background: var(--bg-raised);
+        border: 0.5px solid var(--border-mid);
+        border-top: 2px solid var(--blue-sky);
+        border-radius: 6px;
+        padding: 0.75rem 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        counter-increment: step;
+    }
+
+    .cs-step-k {
+        font-family: 'Space Mono', monospace;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--blue-sky);
+    }
+
+    .cs-step-k::before {
+        content: counter(step) '. ';
+        color: var(--text-dim);
+        font-weight: 400;
+    }
+
+    .cs-step-v {
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--text-mid);
+    }
+
+    .cs-stack {
+        margin-top: 0.5rem;
+    }
+
+    /* screenshots */
+    .cs-shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border-hi);
+        border-radius: 10px;
+        background: var(--bg-deep);
+    }
+
+    .cs-cta-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    @media (max-width: 1100px) {
+        .cs-stats,
+        .cs-arch-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .cs-pipe {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .cs-split {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .cs-why {
+            grid-template-columns: 1fr;
+        }
+
+        .cs-why-arrow {
+            justify-self: center;
+            transform: rotate(90deg);
+        }
+
+        .cs-table th,
+        .cs-table td {
+            padding: 0.5rem 0.6rem;
+        }
+
+        .cs-node {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .cs-arch {
+            padding: 1rem;
+        }
+
+        .cs-arch-grid,
+        .cs-arch-grid-2,
+        .cs-stats,
+        .cs-pipe {
+            grid-template-columns: 1fr;
+        }
+
+        .cs-stat-value {
+            font-size: 24px;
+        }
+
+        .cs-cta-links .hero-link {
+            white-space: normal;
+        }
+    }
+
+    /* ─── 12px floor for small labels, 7:1 for the address bar ─── */
+    .topbar-url,
+    .topbar-status {
+        font-size: 12px;
+        color: var(--text-dim);
+    }
+
+    .topbar-url {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .topbar-status {
+        flex-shrink: 0;
+    }
+
+    .section-label,
+    .card-epoch,
+    .skill-group-name,
+    .footer-badge {
+        font-size: 12px;
+    }
+
+    /* case study links: blue-light is under 7:1 on the raised background */
+    .cs .hero-link {
+        color: var(--blue-sky);
+    }
+
+    .cs .hero-link:hover {
+        color: var(--text-white);
+    }
+
+    @media (max-width: 640px) {
+        .cs .hero-link {
+            white-space: normal;
+        }
+
+        /* PORTFOLIO is wider than HALE: keep it on one line at 390px */
+        .cs .cs-title {
+            font-size: clamp(28px, 8.5vw, 60px);
+            overflow-wrap: normal;
+        }
+    }

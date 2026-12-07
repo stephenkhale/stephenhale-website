@@ -2,21 +2,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {% set pageTitle = this.page.meta_title ?: 'Stephen Hale — Senior Software Engineer & Data Engineer' %}
+  {% set pageDescription = this.page.meta_description ?: 'Stephen Hale — Senior Software Engineer and Data Engineer with 20+ years building web applications, data pipelines, cloud infrastructure and AI-assisted development workflows.' %}
+  {% set pageUrl = 'https://stephenhale.com' ~ this.page.url %}
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stephen Hale — Senior Software Engineer &amp; Data Engineer</title>
-  <meta name="description" content="Stephen Hale — Senior Software Engineer and Data Engineer with 20+ years building web applications, data pipelines, cloud infrastructure and AI-assisted development workflows." />
-  <link rel="canonical" href="https://stephenhale.com/" />
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}" />
+  <link rel="canonical" href="{{ pageUrl }}" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <meta name="theme-color" content="#080c14" />
 
   <!-- Link previews (LinkedIn, Slack, etc.) -->
-  <meta property="og:type" content="profile" />
-  <meta property="og:url" content="https://stephenhale.com/" />
+  <meta property="og:type" content="{{ this.page.url == '/' ? 'profile' : 'article' }}" />
+  <meta property="og:url" content="{{ pageUrl }}" />
   <meta property="og:site_name" content="stephenhale.com" />
-  <meta property="og:title" content="Stephen Hale — Senior Software Engineer &amp; Data Engineer" />
-  <meta property="og:description" content="20+ years building web applications, data pipelines, cloud infrastructure and AI-assisted development workflows." />
+  <meta property="og:title" content="{{ pageTitle }}" />
+  <meta property="og:description" content="{{ this.page.meta_description ?: '20+ years building web applications, data pipelines, cloud infrastructure and AI-assisted development workflows.' }}" />
   <meta property="og:image" content="https://stephenhale.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -51,7 +54,7 @@
       <div class="dot" style="background:#3a3f52;"></div>
       <div class="dot" style="background:#3a3f52;"></div>
       <div class="dot" style="background:#3a3f52;"></div>
-      <span class="topbar-url">stephenhale.com</span>
+      <span class="topbar-url">stephenhale.com{{ this.page.url == '/' ? '' : this.page.url }}</span>
       <div class="topbar-spacer"></div>
       <span class="topbar-status">v2026.2</span>
     </header>
