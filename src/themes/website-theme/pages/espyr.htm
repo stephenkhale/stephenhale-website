@@ -1,0 +1,269 @@
+url = "/projects/espyr"
+layout = "dark-terminal"
+title = "Espyr"
+meta_title = "Espyr — a case study by Stephen Hale"
+meta_description = "Espyr: an e-book library platform for institutions, rebuilt on Laravel, Filament, PostgreSQL and OpenSearch, with a site for each institution, full-text search, an in-browser reader and admin panels."
+is_hidden = 0
+==
+<div class="cs">
+
+<!-- Hero -->
+<div class="hero cs-hero">
+  <div>
+    <div class="hero-prompt">~/projects $ cat espyr.md<span class="cursor"></span></div>
+    <h1 class="hero-name cs-title">
+      ESPYR<br>
+      <span class="outline">LIBRARY</span>
+    </h1>
+    <p class="hero-role">
+      // case study · independent project · rebuilt 2026<br>
+      // an e-book library that institutions search and read in the browser
+    </p>
+  </div>
+  <div class="hero-links">
+    <a class="hero-link" href="/">← back to resume</a>
+    <a class="hero-link" href="#architecture">architecture ↓</a>
+    <a class="hero-link" href="#workflow">how it was built ↓</a>
+    <a class="hero-link" href="mailto:stephen@stephenhale.com?subject=Espyr">find out more →</a>
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="summary-strip">
+  <p class="summary-text">
+    A digital library platform for institutions such as colleges, schools and public libraries. Each institution gets its own library site, where its readers search the full text of a shared e-book catalogue and read chapters in the browser, with highlights, notes and look-up tools. Espyr first ran as a 2016–17 Laravel app; this rebuild moves it to a current stack and carries the existing books, institutions and readers across, while an admin panel runs the platform and a customer portal lets each institution manage its own site.
+  </p>
+</div>
+
+<div class="body">
+
+  <!-- At a glance -->
+  <section aria-labelledby="cs-glance">
+    <h2 class="section-label" id="cs-glance">// at a glance</h2>
+    <ul class="cs-stats">
+      <li class="cs-stat"><span class="cs-stat-value">400+</span><span class="cs-stat-label">automated tests, unit, feature and browser</span></li>
+      <li class="cs-stat"><span class="cs-stat-value">19</span><span class="cs-stat-label">merge requests in the first 5 days</span></li>
+      <li class="cs-stat"><span class="cs-stat-value">max</span><span class="cs-stat-label">Larastan level, across the whole app</span></li>
+      <li class="cs-stat"><span class="cs-stat-value">1 day</span><span class="cs-stat-label">empty repo to search, reader and admin panels</span></li>
+    </ul>
+  </section>
+
+  <!-- Why -->
+  <section aria-labelledby="cs-why">
+    <h2 class="section-label" id="cs-why">// why rebuild it</h2>
+    <div class="cs-why">
+      <div class="cs-why-col">
+        <h3 class="cs-h3">Before: the 2017 app</h3>
+        <ul class="card-bullets cs-list">
+          <li>Laravel 5.4, split across several private packages</li>
+          <li>Dependencies frozen at their 2017 versions</li>
+          <li>MySQL and an old Elasticsearch release</li>
+          <li>Behavior known mostly from the running app</li>
+        </ul>
+      </div>
+      <div class="cs-why-arrow" aria-hidden="true">→</div>
+      <div class="cs-why-col">
+        <h3 class="cs-h3">After: one current app</h3>
+        <ul class="card-bullets cs-list">
+          <li>One Laravel 13 app on PHP 8.4, with the library rules in plain, tested PHP</li>
+          <li>PostgreSQL 18 and OpenSearch 3, the search index rebuilt from the database</li>
+          <li>The old app's behavior written down first, then ported, not its code</li>
+          <li>Old data moved by a checked import: one transaction, ids kept, every table counted</li>
+          <li>Links saved from the old app still open the same book and chapter</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section aria-labelledby="cs-features">
+    <h2 class="section-label" id="cs-features">// what it does</h2>
+    <div class="exp-grid cs-features">
+      <div class="exp-card">
+        <div class="card-epoch">tenancy</div>
+        <h3 class="card-title">A site for each institution</h3>
+        <p class="card-desc">Every institution has its own library site with its logo and colors. Readers sign in with the institution's login, or automatically from its network.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">access</div>
+        <h3 class="card-title">Access by grant</h3>
+        <p class="card-desc">An institution sees the whole catalogue, or only the books and collections it has been granted, for dated or open-ended periods. One rule decides it everywhere.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">search</div>
+        <h3 class="card-title">Full-text search</h3>
+        <p class="card-desc">Search titles, authors and the text of every chapter, filter by subject, author, publisher, year and language, and jump straight to the matching chapter.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">reader</div>
+        <h3 class="card-title">In-browser reader</h3>
+        <p class="card-desc">Chapters read in the page with contents, adjustable text size and saved progress, so the home page can offer continue reading and resume.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">reader tools</div>
+        <h3 class="card-title">Look up, cite, download</h3>
+        <p class="card-desc">Select text to define, explain or translate it, cite a chapter in a chosen style, or download it as a PDF. A failing outside service hides its tool, never the page.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">accounts</div>
+        <h3 class="card-title">Highlights, notes &amp; shelf</h3>
+        <p class="card-desc">Readers can add their own account for highlights, notes and shelf folders, and print, export or email their notes.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">ingestion</div>
+        <h3 class="card-title">EPUB &amp; PDF ingestion</h3>
+        <p class="card-desc">Uploaded books are split into chapters, given covers and indexed on a background queue. A book goes in completely or not at all.</p>
+      </div>
+      <div class="exp-card">
+        <div class="card-epoch">admin</div>
+        <h3 class="card-title">Admin &amp; customer portal</h3>
+        <p class="card-desc">An admin panel runs the platform: institutions, logins, books, collections, users and reports. A customer portal lets each institution manage its own site.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section aria-labelledby="cs-ui">
+    <h2 class="section-label" id="cs-ui">// what it looks like</h2>
+    <p class="cs-note"><strong>Real screenshots, sample data.</strong></p>
+
+    <figure class="cs-figure cs-shot">
+      <img src="{{ 'assets/images/espyr/app-home.webp'|theme }}" width="1440" height="1120" loading="lazy" decoding="async"
+           alt="Espyr library site for Northfield College. Under the heading Find something to read, a line says Search 12 books from Harbor Lane Press, Meridian Academic and Northgate University Press, above a large search box with the reader's recent searches. Below, Continue reading shows A Short History of Paper at section 3 of 5, 60 percent read, with a Resume button, and two more books in progress. A Recently added row shows six book covers.">
+      <figcaption>An institution's library home: search first, then the reader's books in progress and the newest books. Sample data.</figcaption>
+    </figure>
+
+    <figure class="cs-figure cs-shot">
+      <img src="{{ 'assets/images/espyr/app-search.webp'|theme }}" width="1440" height="1000" loading="lazy" decoding="async"
+           alt="Espyr search results for river: 2 books, Rivers and Empires and A Short History of Paper. Filters on the left for subject, author, publisher, year, language and collection, each with counts. Each result shows the cover, title, author, publisher, year and subject, then the matching chapters with the search words highlighted in a short excerpt.">
+      <figcaption>Search: results by book, with the matching chapters and excerpts, and filters with counts. Sample data.</figcaption>
+    </figure>
+
+    <figure class="cs-figure cs-shot">
+      <img src="{{ 'assets/images/espyr/app-reader.webp'|theme }}" width="1440" height="1000" loading="lazy" decoding="async"
+           alt="Espyr reader showing the chapter Rag, Pulp and Watermark from A Short History of Paper. A toolbar holds search, contents, text size, save and cite. A side panel lists the book's five chapters. In the text, one sentence carries a saved yellow highlight, and a selected phrase shows a menu with Define, Explain, Who, Highlight and Add note.">
+      <figcaption>Reader: chapter contents, text size and citations, a saved highlight, and the menu for selected text. Sample data.</figcaption>
+    </figure>
+
+    <figure class="cs-figure cs-shot">
+      <img src="{{ 'assets/images/espyr/app-command-central.webp'|theme }}" width="1440" height="1000" loading="lazy" decoding="async"
+           alt="Espyr admin panel in dark mode, Institutions list. A sidebar groups Institutions, Logins, Consortia and Resellers; Upload books, Books, Collections and Publishers; Users and Roles; and reports. The table lists five sample institutions with their site ID, type, active and whole catalogue status, and number of logins.">
+      <figcaption>Admin panel: the institutions on the platform, each with its own site, type and catalogue access. Sample data, dark mode.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Access -->
+  <section aria-labelledby="cs-access">
+    <h2 class="section-label" id="cs-access">// who sees what</h2>
+    <div class="cs-split">
+      <div>
+        <p class="cs-p">Every page that lists or opens a book asks the same question in the same place: can this institution see it? The date rule lives in plain PHP, the database query that applies it is tested against it, and a book an institution can't see simply isn't there.</p>
+        <ul class="card-bullets cs-list">
+          <li>A book outside an institution's access answers "not found", so its existence isn't revealed</li>
+          <li>Uploaded book HTML is treated as untrusted and cleaned before it is shown</li>
+          <li>The search index is rebuilt from the database, never trusted as the source</li>
+        </ul>
+      </div>
+      <div class="cs-table-wrap" role="region" aria-labelledby="cs-access-cap" tabindex="0">
+        <table class="cs-table">
+          <caption id="cs-access-cap">How an institution gets access to a book</caption>
+          <thead>
+            <tr><th scope="col">Setting</th><th scope="col">Sees</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">whole catalogue</th><td>every active book</td></tr>
+            <tr><th scope="row">grant on a book</th><td>that book, while the grant is current</td></tr>
+            <tr><th scope="row">grant on a collection</th><td>every book in the collection</td></tr>
+            <tr><th scope="row">no end date</th><td>a grant that never expires <span class="cs-muted">(perpetual)</span></td></tr>
+            <tr><th scope="row">deactivated</th><td>nothing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section aria-labelledby="architecture">
+    <h2 class="section-label" id="architecture">// stack &amp; architecture</h2>
+
+    <figure class="cs-figure">
+      <div class="cs-arch" role="img" aria-label="Architecture: browsers reach each institution's library site, the admin panel and the customer portal through a reverse proxy. The Laravel web app and a queue worker for ingestion and indexing share a PostgreSQL 18 database, an OpenSearch 3 search index and a media store for book files. A migrate step runs before the app starts. The web app calls outside look-up services for definitions, explanations and translations.">
+        <div class="cs-arch-row">
+          <div class="cs-node cs-node-ext"><span class="cs-node-title">Browser</span><span class="cs-node-sub">library sites · admin panel · customer portal</span></div>
+        </div>
+        <div class="cs-arrow" aria-hidden="true">↓ https</div>
+        <div class="cs-arch-row">
+          <div class="cs-node cs-node-edge"><span class="cs-node-title">Reverse proxy</span><span class="cs-node-sub">one subdomain per institution</span></div>
+        </div>
+        <div class="cs-arrow" aria-hidden="true">↓</div>
+        <div class="cs-zone">
+          <div class="cs-zone-label">Container stack</div>
+          <div class="cs-arch-grid cs-arch-grid-3">
+            <div class="cs-node cs-node-app"><span class="cs-node-title">web</span><span class="cs-node-sub">Laravel 13 · Filament 5 · Blade</span></div>
+            <div class="cs-node cs-node-app"><span class="cs-node-title">worker</span><span class="cs-node-sub">ingestion and indexing queue</span></div>
+            <div class="cs-node cs-node-app"><span class="cs-node-title">migrate</span><span class="cs-node-sub">runs before the app starts</span></div>
+          </div>
+          <div class="cs-arrow" aria-hidden="true">↓</div>
+          <div class="cs-arch-grid cs-arch-grid-3">
+            <div class="cs-node cs-node-db"><span class="cs-node-title">PostgreSQL 18</span><span class="cs-node-sub">the source of truth</span></div>
+            <div class="cs-node cs-node-db"><span class="cs-node-title">OpenSearch 3</span><span class="cs-node-sub">full-text index</span></div>
+            <div class="cs-node cs-node-db"><span class="cs-node-title">media</span><span class="cs-node-sub">books, chapters, covers</span></div>
+          </div>
+        </div>
+        <div class="cs-arrow" aria-hidden="true">↕ look-ups</div>
+        <div class="cs-arch-row">
+          <div class="cs-node cs-node-ext"><span class="cs-node-title">Look-up services</span><span class="cs-node-sub">dictionary, encyclopedia, translation</span></div>
+        </div>
+      </div>
+      <figcaption>Runtime architecture. Every app role runs from the same image; only the reader's look-up tools call outside services.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <ol class="cs-pipe cs-pipe-5" aria-label="CI pipeline, in order">
+        <li class="cs-step"><span class="cs-step-k">push / MR</span><span class="cs-step-v">self-hosted Git server</span></li>
+        <li class="cs-step"><span class="cs-step-k">lint</span><span class="cs-step-v">code style and static analysis at the strictest level</span></li>
+        <li class="cs-step"><span class="cs-step-k">test</span><span class="cs-step-v">unit and feature tests on a real database and search engine</span></li>
+        <li class="cs-step"><span class="cs-step-k">browser</span><span class="cs-step-v">headless browser tests, mouse on desktop and touch on a phone</span></li>
+        <li class="cs-step"><span class="cs-step-k">build</span><span class="cs-step-v">production image built and pushed on main</span></li>
+      </ol>
+      <figcaption>CI on every push. Dev and production run the same image, built from one Dockerfile.</figcaption>
+    </figure>
+
+    <div class="skills-grid cs-stack">
+      <div class="skill-group">
+        <h3 class="skill-group-name be">application</h3>
+        <div class="tag-row"><span class="tag be">Laravel 13</span><span class="tag be">PHP 8.4</span><span class="tag be">Filament 5</span><span class="tag be">Blade</span><span class="tag be">Tailwind CSS</span></div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-group-name fe">data &amp; search</h3>
+        <div class="tag-row"><span class="tag fe">PostgreSQL 18</span><span class="tag fe">OpenSearch 3</span><span class="tag fe">EPUB</span><span class="tag fe">MuPDF</span></div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-group-name inf">quality</h3>
+        <div class="tag-row"><span class="tag inf">Pest</span><span class="tag inf">Playwright</span><span class="tag inf">Larastan</span><span class="tag inf">Pint</span></div>
+      </div>
+      <div class="skill-group">
+        <h3 class="skill-group-name ai">operations</h3>
+        <div class="tag-row"><span class="tag ai">Docker Compose</span><span class="tag ai">GitLab CI</span><span class="tag ai">Kaniko</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section aria-labelledby="workflow">
+    <h2 class="section-label" id="workflow">// how it was built</h2>
+    <p class="cs-p cs-lede">Spec-driven and AI-assisted. I wrote down what the old app does before porting anything, then a numbered spec set the stack and split the rebuild into slices, starting with one thin thread from sign-in through search to the reader. AI coding agents built each slice from the spec and proved it with tests; I made the decisions and decided when each slice was done.</p>
+  </section>
+
+  <!-- Code -->
+  <section aria-labelledby="cs-code" class="cs-cta">
+    <h2 class="section-label" id="cs-code">// the code</h2>
+    <p class="cs-p">The repository is private on a self-hosted Git server. I'm happy to answer questions about how it works.</p>
+    <div class="cs-cta-links">
+      <a class="hero-link" href="/">← back to resume</a>
+      <a class="hero-link" href="mailto:stephen@stephenhale.com?subject=Espyr">find out more →</a>
+    </div>
+  </section>
+
+</div><!-- /body -->
+</div><!-- /cs -->

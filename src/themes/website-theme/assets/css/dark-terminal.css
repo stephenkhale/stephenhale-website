@@ -1003,6 +1003,22 @@
         justify-content: center;
     }
 
+    .cs-arch-grid.cs-arch-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: 1101px) {
+        .cs-pipe.cs-pipe-5 {
+            grid-template-columns: repeat(5, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .cs-arch-grid.cs-arch-grid-3 {
+            grid-template-columns: 1fr;
+        }
+    }
+
     .cs-pipe {
         list-style: none;
         display: grid;
