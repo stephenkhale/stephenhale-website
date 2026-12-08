@@ -2,7 +2,7 @@ url = "/projects/espyr"
 layout = "dark-terminal"
 title = "Espyr"
 meta_title = "Espyr — a case study by Stephen Hale"
-meta_description = "Espyr: an e-book library platform for institutions, rebuilt on Laravel, Filament, PostgreSQL and OpenSearch, with a site for each institution, full-text search, an in-browser reader and admin panels."
+meta_description = "Espyr: a customer prototype being rebuilt as a multi-tenant e-book platform on Laravel, Filament, PostgreSQL and OpenSearch, with a library site for each institution, collections shared across institutions, full-text search and an in-browser reader."
 is_hidden = 0
 ==
 <div class="cs">
@@ -16,8 +16,8 @@ is_hidden = 0
       <span class="outline">LIBRARY</span>
     </h1>
     <p class="hero-role">
-      // case study · independent project · rebuilt 2026<br>
-      // an e-book library that institutions search and read in the browser
+      // case study · from customer prototype to platform · 2026<br>
+      // many libraries, one shared shelf of e-books, searched and read in the browser
     </p>
   </div>
   <div class="hero-links">
@@ -31,7 +31,7 @@ is_hidden = 0
 <!-- Summary -->
 <div class="summary-strip">
   <p class="summary-text">
-    A digital library platform for institutions such as colleges, schools and public libraries. Each institution gets its own library site, where its readers search the full text of a shared e-book catalogue and read chapters in the browser, with highlights, notes and look-up tools. Espyr first ran as a 2016–17 Laravel app; this rebuild moves it to a current stack and carries the existing books, institutions and readers across, while an admin panel runs the platform and a customer portal lets each institution manage its own site.
+    Espyr started as an e-book library prototype built for a single customer. I'm now rebuilding it as a multi-tenant platform, and the idea gets bigger. Every institution, whether a college, a school or a public library, gets its own library site with its own branding and sign-in, and all of them draw from one catalogue. Collections can be shared across institutions, so the same books can serve readers at many libraries. A reader searches the full text of everything their library can open, goes from a title straight to the paragraph they need, and reads it in the browser with highlights, notes and look-up tools. Behind it, an admin panel runs the platform and a customer portal lets each institution run its own site.
   </p>
 </div>
 
@@ -53,23 +53,23 @@ is_hidden = 0
     <h2 class="section-label" id="cs-why">// why rebuild it</h2>
     <div class="cs-why">
       <div class="cs-why-col">
-        <h3 class="cs-h3">Before: the 2017 app</h3>
+        <h3 class="cs-h3">Before: a prototype for one customer</h3>
         <ul class="card-bullets cs-list">
-          <li>Laravel 5.4, split across several private packages</li>
-          <li>Dependencies frozen at their 2017 versions</li>
-          <li>MySQL and an old Elasticsearch release</li>
+          <li>Built around a single customer's library</li>
+          <li>An older Laravel, MySQL and Elasticsearch stack</li>
+          <li>Code split across several private packages</li>
           <li>Behavior known mostly from the running app</li>
         </ul>
       </div>
       <div class="cs-why-arrow" aria-hidden="true">→</div>
       <div class="cs-why-col">
-        <h3 class="cs-h3">After: one current app</h3>
+        <h3 class="cs-h3">After: a platform for many institutions</h3>
         <ul class="card-bullets cs-list">
-          <li>One Laravel 13 app on PHP 8.4, with the library rules in plain, tested PHP</li>
-          <li>PostgreSQL 18 and OpenSearch 3, the search index rebuilt from the database</li>
-          <li>The old app's behavior written down first, then ported, not its code</li>
-          <li>Old data moved by a checked import: one transaction, ids kept, every table counted</li>
-          <li>Links saved from the old app still open the same book and chapter</li>
+          <li>Any number of institutions, each with its own library site, branding and logins</li>
+          <li>Books grouped into collections and shared with as many institutions as need them</li>
+          <li>One full-text search across everything a reader's institution can open</li>
+          <li>One Laravel 13 app on PHP 8.4, PostgreSQL 18 and OpenSearch 3, with the library rules in plain, tested PHP</li>
+          <li>The prototype's behavior written down first, then ported, not its code</li>
         </ul>
       </div>
     </div>
@@ -80,19 +80,19 @@ is_hidden = 0
     <h2 class="section-label" id="cs-features">// what it does</h2>
     <div class="exp-grid cs-features">
       <div class="exp-card">
-        <div class="card-epoch">tenancy</div>
-        <h3 class="card-title">A site for each institution</h3>
-        <p class="card-desc">Every institution has its own library site with its logo and colors. Readers sign in with the institution's login, or automatically from its network.</p>
+        <div class="card-epoch">multi-tenant</div>
+        <h3 class="card-title">A library for each institution</h3>
+        <p class="card-desc">Every institution gets its own library site on its own address, with its logo and colors. Readers sign in with the institution's login, or automatically from its network.</p>
       </div>
       <div class="exp-card">
-        <div class="card-epoch">access</div>
-        <h3 class="card-title">Access by grant</h3>
-        <p class="card-desc">An institution sees the whole catalogue, or only the books and collections it has been granted, for dated or open-ended periods. One rule decides it everywhere.</p>
+        <div class="card-epoch">sharing</div>
+        <h3 class="card-title">Shared collections</h3>
+        <p class="card-desc">Books are grouped into collections that can be shared with any number of institutions, each on its own dates, so one set of resources serves many libraries. One rule decides access everywhere.</p>
       </div>
       <div class="exp-card">
         <div class="card-epoch">search</div>
         <h3 class="card-title">Full-text search</h3>
-        <p class="card-desc">Search titles, authors and the text of every chapter, filter by subject, author, publisher, year and language, and jump straight to the matching chapter.</p>
+        <p class="card-desc">One search across all the content shared with a reader's library: titles, authors and the text of every chapter, filtered by subject, author, publisher, year, language or collection, straight to the matching chapter.</p>
       </div>
       <div class="exp-card">
         <div class="card-epoch">reader</div>
@@ -157,7 +157,7 @@ is_hidden = 0
     <h2 class="section-label" id="cs-access">// who sees what</h2>
     <div class="cs-split">
       <div>
-        <p class="cs-p">Every page that lists or opens a book asks the same question in the same place: can this institution see it? The date rule lives in plain PHP, the database query that applies it is tested against it, and a book an institution can't see simply isn't there.</p>
+        <p class="cs-p">Sharing content across institutions only works if the boundaries are exact. Every page that lists, searches or opens a book asks the same question in the same place: can this institution see it? The date rule lives in plain PHP, the database query that applies it is tested against it, and a book an institution can't see simply isn't there.</p>
         <ul class="card-bullets cs-list">
           <li>A book outside an institution's access answers "not found", so its existence isn't revealed</li>
           <li>Uploaded book HTML is treated as untrusted and cleaned before it is shown</li>
@@ -166,14 +166,14 @@ is_hidden = 0
       </div>
       <div class="cs-table-wrap" role="region" aria-labelledby="cs-access-cap" tabindex="0">
         <table class="cs-table">
-          <caption id="cs-access-cap">How an institution gets access to a book</caption>
+          <caption id="cs-access-cap">How content is shared with an institution</caption>
           <thead>
             <tr><th scope="col">Setting</th><th scope="col">Sees</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">whole catalogue</th><td>every active book</td></tr>
             <tr><th scope="row">grant on a book</th><td>that book, while the grant is current</td></tr>
-            <tr><th scope="row">grant on a collection</th><td>every book in the collection</td></tr>
+            <tr><th scope="row">shared collection</th><td>every book in it, alongside every other institution it is shared with</td></tr>
             <tr><th scope="row">no end date</th><td>a grant that never expires <span class="cs-muted">(perpetual)</span></td></tr>
             <tr><th scope="row">deactivated</th><td>nothing</td></tr>
           </tbody>
@@ -252,7 +252,7 @@ is_hidden = 0
   <!-- Workflow -->
   <section aria-labelledby="workflow">
     <h2 class="section-label" id="workflow">// how it was built</h2>
-    <p class="cs-p cs-lede">Spec-driven and AI-assisted. I wrote down what the old app does before porting anything, then a numbered spec set the stack and split the rebuild into slices, starting with one thin thread from sign-in through search to the reader. AI coding agents built each slice from the spec and proved it with tests; I made the decisions and decided when each slice was done.</p>
+    <p class="cs-p cs-lede">Spec-driven and AI-assisted. I wrote down what the prototype does before porting anything, then a numbered spec set the stack and split the rebuild into slices, starting with one thin thread from sign-in through search to the reader. AI coding agents built each slice from the spec and proved it with tests; I made the decisions and decided when each slice was done.</p>
   </section>
 
   <!-- Code -->
